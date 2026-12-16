@@ -1,0 +1,28 @@
+# Lingkod Worship Song Library
+
+A searchable, read-only worship song catalog with an authenticated admin area for creating, updating, and deleting songs. The app uses Supabase for data and authentication; database row-level security is the source of truth for admin permissions.
+
+Visitors can view each song's type and combine search, season, tempo, type, and resource filters. Tempo and custom type options come from the song catalog. A song has resources when its Lyrics or Listen link is an HTTP(S) URL displayed in the catalog; filenames alone do not count.
+Admins can also filter their list by song title, assignee, season, tempo, and detail completeness. A song has complete details only when every editable field (including links, assignment, deadline, and comment) has a value.
+The assignee filter includes **No assignment** for empty or blank assignments.
+In the admin song form, season, type, and part of worship support multiple choices and an **Other** option. Previously saved custom or combined values remain editable under Other. Tempo allows one choice or a custom value.
+
+## Run locally
+
+1. Install dependencies with `npm install`.
+2. Copy `.env.example` to `.env.local` and fill in the Supabase project URL and anon key.
+3. Apply `supabase/migrations/20261216000000_create_song_library.sql` in the Supabase SQL Editor.
+4. Run `supabase/seed.sql` in the SQL Editor to import the 358 songs from the workbook's **Song list** tab. The import uses stable IDs and can be re-run safely.
+5. Start the app with `npm run dev`.
+
+## Approve an admin
+
+Create the user's account in **Supabase Dashboard → Authentication → Users**. Copy its user ID, then run this in the SQL Editor:
+
+```sql
+insert into public.song_admins (user_id)
+values ('USER-UUID-HERE')
+on conflict (user_id) do nothing;
+```
+
+Admins sign in at `/admin`. The app does not expose a public sign-up page or any client-side admin provisioning. Public visitors can read songs; only authenticated user IDs in `song_admins` can create, update, or delete them. The policies are enforced by Supabase RLS, not just by the UI.
