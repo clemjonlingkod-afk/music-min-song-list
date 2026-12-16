@@ -52,7 +52,7 @@ export default function Home() {
     <main className="page-shell">
       <header className="topbar">
         <Link className="brand" href="/" aria-label="Lingkod home">
-          <Image className="brand-logo" src="/lingkod-mark.webp" alt="" width={48} height={48} priority />
+          <Image className="brand-logo" src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/lingkod-mark.webp`} alt="" width={48} height={48} priority />
           <span>Lingkod</span>
         </Link>
         <Link className="admin-link" href="/admin" target="_blank" rel="noopener noreferrer">

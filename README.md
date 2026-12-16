@@ -15,6 +15,10 @@ In the admin song form, season, type, and part of worship support multiple choic
 4. Run `supabase/seed.sql` in the SQL Editor to import the 358 songs from the workbook's **Song list** tab. The import uses stable IDs and can be re-run safely.
 5. Start the app with `npm run dev`.
 
+## Deploy to GitHub Pages
+
+Set the repository Actions variables `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` to the project's public Supabase URL and publishable key. These values are included in browser code; never use a secret or service-role key. Under **Settings → Pages**, choose **GitHub Actions** as the source. Pushes to `main` then deploy to `https://clemjonlingkod-afk.github.io/music-min-song-list/`.
+
 ## Approve an admin
 
 Create the user's account in **Supabase Dashboard → Authentication → Users**. Copy its user ID, then run this in the SQL Editor:

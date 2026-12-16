@@ -155,7 +155,7 @@ export default function AdminPage() {
   return (
     <main className="admin-shell">
       <header className="topbar">
-        <Link className="brand" href="/" aria-label="Lingkod home"><Image className="brand-logo" src="/lingkod-mark.webp" alt="" width={48} height={48} priority /><span>Lingkod</span></Link>
+        <Link className="brand" href="/" aria-label="Lingkod home"><Image className="brand-logo" src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/lingkod-mark.webp`} alt="" width={48} height={48} priority /><span>Lingkod</span></Link>
         <Link className="admin-link" href="/">← Back to song list</Link>
       </header>
       <section className="admin-content">
