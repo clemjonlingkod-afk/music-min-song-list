@@ -158,6 +158,9 @@ a { color: inherit; }
 .admin-row-actions { white-space: nowrap; }
 .text-button { padding: 5px 6px; border: 0; background: transparent; color: var(--green); cursor: pointer; font-size: 11px; font-weight: 700; }
 .text-button:hover { text-decoration: underline; }
+.admin-row-actions a.text-button { display: inline-flex; align-items: center; text-decoration: none; }
+.admin-row-actions a.text-button:hover { text-decoration: underline; }
+.button { text-decoration: none; }
 .danger-text { color: #9a5142; }
 
 .song-form { margin: 25px 0 30px; padding: 25px; border: 1px solid var(--line); border-radius: 4px; background: var(--white); }

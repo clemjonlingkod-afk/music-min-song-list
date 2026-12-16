@@ -6,6 +6,7 @@ Visitors can view each song's type and combine search, season, tempo, type, and 
 Admins can also filter their list by song title, assignee, season, tempo, and detail completeness. A song has complete details only when every editable field (including links, assignment, deadline, and comment) has a value.
 The assignee filter includes **No assignment** for empty or blank assignments.
 In the admin song form, season, type, and part of worship support multiple choices and an **Other** option. Previously saved custom or combined values remain editable under Other. Tempo allows one choice or a custom value.
+Adding and editing songs opens a separate admin form page; saving or cancelling returns to the admin list.
 
 ## Run locally
 
