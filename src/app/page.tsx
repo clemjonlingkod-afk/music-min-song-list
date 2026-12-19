@@ -69,8 +69,6 @@ export default function Home() {
           A shared collection of songs for worship, reflection, and every season.
         </p>
         <div className="hero-stats">
-          <div><strong>{statsUnavailable ? "—" : songs.length}</strong><span>SONGS</span></div>
-          <div className="stat-divider" />
           <div><strong>{statsUnavailable ? "—" : `${completeCount} / ${songs.length}`}</strong><span>SONGS WITH COMPLETE DETAILS</span></div>
         </div>
         <div className="hero-note" aria-hidden="true">
