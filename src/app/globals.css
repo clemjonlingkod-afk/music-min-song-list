@@ -146,7 +146,7 @@ a { color: inherit; }
 .admin-loading { padding: 100px 0; text-align: center; color: var(--muted); }
 .admin-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 28px; }
 .admin-heading .login-copy { margin-bottom: 0; }
-.admin-heading-actions { display: flex; gap: 8px; }
+.admin-heading-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .admin-table-heading { display: flex; align-items: center; justify-content: space-between; margin: 36px 0 14px; }
 .admin-table-heading h2 { font-size: 25px; }
 .admin-table-heading > span { color: #939c93; }

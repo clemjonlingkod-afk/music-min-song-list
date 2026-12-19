@@ -5,6 +5,7 @@ A searchable, read-only worship song catalog with an authenticated admin area fo
 Visitors can view each song's type and combine search, season, tempo, type, and resource filters. Tempo and custom type options come from the song catalog. A song has resources when its Lyrics or Listen link is an HTTP(S) URL displayed in the catalog; filenames alone do not count.
 The catalog banner shows the number of songs with complete details out of all songs, independent of filters.
 Admins can also filter their list by song title, assignee, season, tempo, and detail completeness. A song has complete details when its title, composer, season, tempo, type, part of worship, lyrics link or filename, and audio/video link all have values. Blank or whitespace-only values do not count.
+The admin **Export to Excel** button downloads the current filtered list as an `.xlsx` file with all song details, including assignment and comments. Choose All, Complete, or Incomplete details using the existing details filter; other active filters apply too.
 The assignee filter includes **No assignment** for empty or blank assignments.
 In the admin song form, season, type, and part of worship support multiple choices and an **Other** option. Previously saved custom or combined values remain editable under Other. Tempo allows one choice or a custom value.
 Adding and editing songs opens a separate admin form page; saving or cancelling returns to the admin list.

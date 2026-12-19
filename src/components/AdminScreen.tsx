@@ -6,6 +6,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
 import { SongForm } from "@/components/SongForm";
 import { SupabaseSetupNotice } from "@/components/SupabaseSetupNotice";
+import { songExportRows } from "@/lib/song-export";
 import { filterOptions, matchesAdminFilters, seasonFilters } from "@/lib/song-filters";
 import { createClient, isSupabaseConfigured } from "@/lib/supabase/client";
 import type { Song, SongWrite } from "@/lib/supabase/database.types";
@@ -26,6 +27,7 @@ export function AdminScreen({ view }: { view: "list" | "form" }) {
   const [isAdmin, setIsAdmin] = useState(false);
   const [authReady, setAuthReady] = useState(!isSupabaseConfigured());
   const [busy, setBusy] = useState(false);
+  const [exporting, setExporting] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const editingSong = songId === null ? null : songs.find((song) => song.id === songId) ?? null;
@@ -113,6 +115,28 @@ export function AdminScreen({ view }: { view: "list" | "form" }) {
     setError("");
     const { error: signOutError } = await createClient().auth.signOut();
     if (signOutError) setError(signOutError.message);
+  }
+
+  async function exportSongs() {
+    setExporting(true);
+    setError("");
+    setNotice("");
+    try {
+      const { default: writeExcelFile } = await import("write-excel-file/universal-single-thread");
+      const blob = await writeExcelFile(songExportRows(filteredSongs), { sheet: "Songs" }).toBlob();
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "lingkod-song-list.xlsx";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
+    } catch (exportError) {
+      setError(exportError instanceof Error ? `Could not export songs: ${exportError.message}` : "Could not export songs.");
+    } finally {
+      setExporting(false);
+    }
   }
 
   async function saveSong(values: SongWrite) {
@@ -224,6 +248,9 @@ export function AdminScreen({ view }: { view: "list" | "form" }) {
               </div>
               <div className="admin-heading-actions">
                 <button className="button button-quiet" onClick={signOut}>Sign out</button>
+                <button className="button button-quiet" disabled={busy || exporting || filteredSongs.length === 0} onClick={() => void exportSongs()}>
+                  {exporting ? "Exporting…" : "Export to Excel"}
+                </button>
                 <Link className="button button-dark" href="/admin/form">＋ Add song</Link>
               </div>
             </div>
