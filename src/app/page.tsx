@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { SupabaseSetupNotice } from "@/components/SupabaseSetupNotice";
-import { filterOptions, isResourceUrl, matchesCatalogFilters, seasonFilters, typeFilterOptions } from "@/lib/song-filters";
+import { filterOptions, hasCompleteDetails, isResourceUrl, matchesCatalogFilters, seasonFilters, typeFilterOptions } from "@/lib/song-filters";
 import { createClient, isSupabaseConfigured } from "@/lib/supabase/client";
 import type { Song } from "@/lib/supabase/database.types";
 
@@ -42,6 +42,8 @@ export default function Home() {
 
   const tempoFilters = useMemo(() => filterOptions(songs, "tempo"), [songs]);
   const typeFilters = useMemo(() => typeFilterOptions(songs), [songs]);
+  const completeCount = useMemo(() => songs.filter(hasCompleteDetails).length, [songs]);
+  const statsUnavailable = loading || Boolean(error) || !isSupabaseConfigured();
 
   const filteredSongs = useMemo(
     () => songs.filter((song) => matchesCatalogFilters(song, { query, season, tempo, type, resources })),
@@ -67,9 +69,9 @@ export default function Home() {
           A shared collection of songs for worship, reflection, and every season.
         </p>
         <div className="hero-stats">
-          <div><strong>{loading ? "—" : songs.length}</strong><span>SONGS</span></div>
+          <div><strong>{statsUnavailable ? "—" : songs.length}</strong><span>SONGS</span></div>
           <div className="stat-divider" />
-          <div><strong>7</strong><span>SEASONS</span></div>
+          <div><strong>{statsUnavailable ? "—" : `${completeCount} / ${songs.length}`}</strong><span>SONGS WITH COMPLETE DETAILS</span></div>
         </div>
         <div className="hero-note" aria-hidden="true">
           <span>“</span>
