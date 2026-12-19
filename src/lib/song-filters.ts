@@ -75,8 +75,7 @@ export function matchesCatalogFilters(
 
 const detailFields: (keyof SongWrite)[] = [
   "title", "composer", "season", "lyrics_link", "source_link",
-  "tempo", "song_type", "part", "assignee", "deadline", "previously_used",
-  "comment", "members",
+  "tempo", "song_type", "part",
 ];
 
 export function hasCompleteDetails(song: Song) {

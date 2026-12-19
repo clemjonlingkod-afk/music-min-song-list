@@ -41,19 +41,23 @@ test("no assignment matches null or blank assignees and combines with other filt
   assert.equal(matchesAdminFilters({ ...song, assignee: "unassigned" }, { ...filters, assignee: "assigned:unassigned" }), true);
 });
 
-test("complete requires every editable field and rejects blank text", () => {
-  assert.equal(hasCompleteDetails(song), true);
-  for (const field of Object.keys(song)) {
-    if (field === "song_no") continue;
-    assert.equal(hasCompleteDetails({ ...song, [field]: null }), false, field);
+test("complete requires the eight song details, but not assignment or administrative fields", () => {
+  const complete = {
+    ...song, song_no: null, assignee: null, deadline: null,
+    previously_used: null, comment: null, members: null,
+  };
+  assert.equal(hasCompleteDetails(complete), true);
+  for (const field of ["title", "composer", "season", "tempo", "song_type", "part", "lyrics_link", "source_link"]) {
+    for (const value of [null, "", "  "]) {
+      assert.equal(hasCompleteDetails({ ...complete, [field]: value }), false, field);
+    }
   }
-  assert.equal(hasCompleteDetails({ ...song, song_no: null }), true);
-  const incomplete = { ...song, comment: "  " };
+  const incomplete = { ...complete, source_link: "  " };
   assert.equal(hasCompleteDetails(incomplete), false);
-  assert.equal(matchesAdminFilters(song, { ...filters, details: "complete" }), true);
+  assert.equal(matchesAdminFilters(complete, { ...filters, details: "complete" }), true);
   assert.equal(matchesAdminFilters(incomplete, { ...filters, details: "complete" }), false);
   assert.equal(matchesAdminFilters(incomplete, { ...filters, details: "incomplete" }), true);
-  assert.equal(matchesAdminFilters(song, { ...filters, details: "incomplete" }), false);
+  assert.equal(matchesAdminFilters(complete, { ...filters, details: "incomplete" }), false);
 });
 
 test("filter options omit blanks and combine case and whitespace variants", () => {
